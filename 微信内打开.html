@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>丰源鼎盛 - 企业服务</title>
+<style>
+/* ==================== 全局变量与重置 ==================== */
+:root {
+  --color-main: #1E3C85;
+  --color-main-rgb: 30, 60, 133;
+  --color-line: linear-gradient(to right, #1E3C85, #1E3C85);
+  --color-primary: #007aff;
+  --color-success: #4cd964;
+  --color-warning: #f0ad4e;
+  --color-error: #dd524d;
+  --text-color: #5b4f4b;
+  --text-color-inverse: #fff;
+  --text-color-grey: #999;
+  --text-color-placeholder: #808080;
+  --text-color-disable: #c0c0c0;
+  --bg-color: #ffffff;
+  --bg-color-grey: #f8f8f8;
+  --bg-color-hover: #f1f1f1;
+  --bg-color-mask: rgba(0,0,0,0.4);
+  --border-color: #c8c7cc;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-title: 20px;
+  --spacing-row-sm: 5px;
+  --spacing-row-base: 10px;
+  --spacing-row-lg: 15px;
+  --spacing-col-sm: 4px;
+  --spacing-col-base: 8px;
+  --spacing-col-lg: 12px;
+  --border-radius-sm: 2px;
+  --border-radius-base: 3px;
+  --border-radius-lg: 6px;
+  --border-radius-circle: 50%;
+  --opacity-disabled: 0.3;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: var(--text-color);
+  font-size: var(--font-size-base);
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.4;
+}
+
+page {
+  padding: 0;
+}
+
+view, div {
+  transition: all 0.3s;
+}
+
+/* ==================== 工具类 ==================== */
+.rowCFlex {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.lineBFlex {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lineFlex {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.lineCFlex {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.flexWrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.txtOne {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================== 基础组件样式 ==================== */
+.spaceBar {
+  height: 20rpx; /* 10px */
+  height: 10px;
+}
+
+.submitBtn {
+  width: 70%;
+  margin: 20px auto;
+  padding: 12px 0;
+  background: var(--color-main);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 20px;
+  text-align: center;
+  cursor: pointer;
+}
+.submitBtn:active {
+  opacity: 0.8;
+}
+
+/* 弹窗 */
+.popup-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.popup-mask.hidden {
+  display: none;
+}
+.popup-box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px 40px;
+  width: 80%;
+  max-width: 350px;
+  position: relative;
+}
+.popup-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.popup-head .title {
+  font-weight: bold;
+  font-size: 16px;
+}
+.popup-close {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #E2362A;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.inputBox {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 15px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+.inputBox input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #666;
+}
+.inputBox .pClass {
+  color: #777;
+}
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.checkbox-group .selectBtn {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.selectBtn.select {
+  background: var(--color-main);
+  border-color: var(--color-main);
+}
+.selectBtn.cancel {
+  background: transparent;
+}
+.checkbox-group .tipsCont {
+  color: var(--color-main);
+  text-decoration: underline;
+}
+
+/* 底部导航 */
+.footBox {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  padding-bottom: var(--safe-bottom);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  z-index: 500;
+}
+.footItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: grayscale(100%);
+  cursor: pointer;
+}
+.footItem.on {
+  filter: grayscale(0%);
+}
+.footItem .footPicBox {
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footItem .footPicBox img {
+  width: 80%;
+  height: auto;
+}
+.footItem .title {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+.footItem.on .title {
+  color: var(--color-main);
+}
+
+/* 轮播图 */
+.swiperBox {
+  width: 100vw;
+  height: 50vw;
+  max-height: 250px;
+  position: relative;
+  background: #eee;
+  overflow: hidden;
+}
+.swiper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.swiper-slide {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.swiper-slide.active {
+  opacity: 1;
+}
+.swiperImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.6);
+  margin: 0 5px;
+  transition: all 0.3s;
+}
+.dot.active {
+  width: 20px;
+  border-radius: 6px;
+  background: #fff;
+}
+.jumpLabel {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  z-index: 20;
+  cursor: pointer;
+}
+
+/* 栏目标题 */
+.columnTitleBox {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+}
+.bar {
+  width: 4px;
+  height: 18px;
+  background: #8E9DC2;
+  border-radius: 2px;
+  margin-right: 10px;
+}
+.columnTitleBox .title {
+  font-weight: bold;
+  color: var(--color-main);
+  font-size: 16px;
+  flex: 1;
+}
+.moreBox {
+  display: flex;
+  align-items: center;
+  color: #bbb;
+  font-size: 14px;
+  cursor: pointer;
+}
+.moreBox .more {
+  margin-right: 5px;
+}
+
+/* 公告条目 */
+.infoItem {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  cursor: pointer;
+}
+.infoItem .infoLabel {
+  padding: 2px 8px;
+  background: var(--color-main);
+  color: rgba(255,255,255,0.8);
+  border-radius: 5px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.infoItem .infoTitle {
+  flex: 1;
+  margin: 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  color: #333;
+}
+.infoItem .infoTime {
+  font-size: 13px;
+  color: #808080;
+  flex-shrink: 0;
+}
+
+/* 订单卡片等复用 */
+.blankBox {
+  background: #fff;
+  margin: 10px 0;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* 搜索组件 */
+.searchBox {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-main);
+  border-radius: 35px;
+  height: 35px;
+  background: #fff;
+  overflow: hidden;
+}
+.searchBox .searchPic {
+  margin-left: 10px;
+  color: #999;
+}
+.searchBox input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  margin: 0 10px;
+}
+.searchTxt {
+  color: var(--color-main);
+  font-size: 14px;
+  padding: 0 20px;
+  border-left: 1px solid #ddd;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.searchTxt.txtType {
+  background: var(--color-main);
+  color: #fff;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+}
+.historyBox {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: max-height 0.3s;
+  max-height: 0;
+}
+.historyBox.show {
+  max-height: 300px;
+  padding: 10px 0;
+}
+.historyTitle {
+  font-size: 14px;
+  color: #999;
+  padding: 0 15px 10px;
+}
+.historyItem {
+  padding: 8px 15px;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+}
+.historyItem:active {
+  background: #f0f0f0;
+}
+
+/* 页面容器 */
+.page {
+  display: none;
+  padding-bottom: 70px; /* 底部导航高度+安全区 */
+}
+.page.active {
+  display: block;
+}
+
+/* 其他组件样式 */
+.contBox { padding: 15px; background: #fff; margin-bottom: 10px; border-radius: 8px; }
+.tableItem {
+  display: flex;
+  border: 1px solid #eee;
+  border-bottom: 0;
+  color: #333;
+  font-size: 14px;
+}
+.tableItem .title {
+  width: 35%;
+  padding: 8px 10px;
+  background: #f8f8f8;
+  font-weight: bold;
+}
+.tableItem .cont {
+  width: 65%;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 1px solid #eee;
+}
+.tableItem.head { background: #3a5598; color: #fff; }
+.tableItem.head .title { background: transparent; font-weight: normal; }
+.tableItem.un { background: #f9f9f9; }
+.tableItem:last-child { border-bottom: 1px solid #eee; }
+.cont.red { color: #EE1414; }
+.borderBtn {
+  padding: 4px 10px;
+  background: #3a5598;
+  color: #fff;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* 图片上传区域 */
+.uploadPicListBox { display: flex; flex-wrap: wrap; margin-top: 10px; }
+.uploadPicBox {
+  width: 75px; height: 75px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.uploadPicBox img.uploadPic { width: 100%; height: 100%; object-fit: cover; }
+.delBox {
+  position: absolute;
+  top: 0; right: 0;
+  background: #ccc;
+  padding: 2px 4px;
+  border-radius: 0 0 0 5px;
+  cursor: pointer;
+  font-size: 10px;
+  color: #fff;
+}
+
+/* 顶部背景 */
+.topBg {
+  width: 100%;
+  height: 150px;
+  background: var(--color-main);
+  border-radius: 0 0 30px 30px;
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 1;
+}
+.manageTitle {
+  padding: 10px 15px 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  position: relative;
+  z-index: 5;
+}
+
+/* 弹窗内选择 */
+.selectBox { max-height: 60vh; overflow-y: auto; }
+.selectItem { display: flex; align-items: center; padding: 10px 0; }
+.check { width: 18px; height: 18px; border: 1px solid #ccc; border-radius: 50%; margin-right: 10px; display: flex; align-items: center; justify-content: center; }
+.check.on { background: var(--color-main); border-color: var(--color-main); color: #fff; font-size: 12px; }
+
+/* 空状态 */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 0; color: #b7c3d4; }
+.empty-state img { width: 100px; margin-bottom: 10px; }
+
+/* 底部安全区适配 */
+.clearFoot { height: 70px; }
+
+/* 协议内容 */
+.contBox .detail { word-break: break-all; margin-top: 20px; }
+
+/* 投诉描述 */
+.txtArea { padding: 15px; border-top: 1px solid #eee; }
+.txtArea textarea { width: 100%; height: 100px; border: none; font-size: 14px; color: #333; resize: none; outline: none; }
+
+/* 订单管理 */
+.carFootBox {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  padding: 0 15px;
+  padding-bottom: var(--safe-bottom);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+  z-index: 300;
+}
+.serviceImg { width: 25px; height: auto; }
+.confirmBtn {
+  background: var(--color-line);
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 小提示 */
+.tipsBox { display: flex; align-items: center; margin: 10px 0; font-size: 12px; }
+.selectBtn { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ccc; margin-right: 8px; }
+.selectBtn.select { background: var(--color-main); border-color: var(--color-main); }
+
+/* 联系客服按钮 */
+.allBox { display: flex; align-items: center; color: var(--color-main); font-weight: bold; }
+
+/* 隐藏 */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ==================== 应用容器 ==================== -->
+<div id="app">
+
+  <!-- 首页 -->
+  <div id="page-index" class="page active">
+    <div class="swiperBox">
+      <div class="swiper" id="swiper">
+        <div class="swiper-slide"><img class="swiperImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect fill='%233a5598' width='400' height='200'/%3E%3Ctext fill='white' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='20'%3E企业服务 1%3C/text%3E%3C/svg%3E"></div>
+        <div class="swiper-slide"><img class="swiperImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect fill='%231E3C85' width='400' height='200'/%3E%3Ctext fill='white' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='20'%3E企业服务 2%3C/text%3E%3C/svg%3E"></div>
+        <div class="swiper-slide"><img class="swiperImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect fill='%238E9DC2' width='400' height='200'/%3E%3Ctext fill='white' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='20'%3E企业服务 3%3C/text%3E%3C/svg%3E"></div>
+      </div>
+      <div class="dots" id="swiperDots"></div>
+      <div class="jumpLabel" id="jumpSuggest">投诉</div>
+    </div>
+
+    <div class="blankBox" style="margin:10px 0;">
+      <div class="columnTitleBox">
+        <div class="bar"></div>
+        <div class="title">最新公告</div>
+        <div class="moreBox" id="goInfoList">
+          <span class="more">更多</span>
+          <span>›</span>
+        </div>
+      </div>
+      <div id="indexInfoList"></div>
+    </div>
+
+    <div class="blankBox">
+      <div class="columnTitleBox">
+        <div class="bar"></div>
+        <div class="title">企业认证</div>
+      </div>
+      <div style="padding: 10px 30px 20px; position:relative;" id="searchContainer">
+        <div class="searchBox">
+          <span class="searchPic">🔍</span>
+          <input type="text" id="searchInput" placeholder="搜索公司名称去认证" placeholder-style="color:#999">
+          <span class="searchTxt txtType" id="searchBtn">搜索</span>
+        </div>
+        <div class="historyBox" id="historyBox"></div>
+      </div>
+      <div style="text-align:center; padding-bottom:25px; color:#8E9DC2; font-size:18px;">
+        已有 <span style="color:var(--color-main); font-weight:bold;">20000+</span> 企业认证
+      </div>
+    </div>
+  </div>
+
+  <!-- 公告列表页 -->
+  <div id="page-infoList" class="page">
+    <div class="blankBox" style="margin:10px;">
+      <div class="columnTitleBox"><div class="bar"></div><div class="title">最新公告</div></div>
+      <div id="infoListContainer"></div>
+    </div>
+  </div>
+
+  <!-- 公告详情页 -->
+  <div id="page-infoDetail" class="page">
+    <div class="contBox">
+      <div class="detailHeadBox" style="padding:15px;">
+        <div class="title" id="detailTitle" style="font-weight:bold; font-size:16px;"></div>
+        <div class="sub" id="detailTime" style="color:#888; font-size:12px; margin-top:10px;"></div>
+      </div>
+      <div class="detail" id="detailContent" style="margin-top:20px;"></div>
+    </div>
+  </div>
+
+  <!-- 协议页 -->
+  <div id="page-agreement" class="page">
+    <div class="contBox" style="padding:15px;">
+      <div class="detail" id="agreementContent"></div>
+    </div>
+  </div>
+
+  <!-- 投诉页 -->
+  <div id="page-suggest" class="page">
+    <div class="bgBox" style="background:#fff; margin-bottom:10px; padding:15px;">
+      <div class="blankTitleBox" style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:bold;">投诉类型</span>
+        <select id="suggestType" style="padding:5px; border:1px solid #ccc; border-radius:4px;">
+          <option value="">请选择</option>
+        </select>
+      </div>
+    </div>
+    <div class="bgBox" style="background:#fff; margin-bottom:10px; padding:15px;">
+      <div class="blankTitleBox"><span style="font-weight:bold;">投诉描述</span></div>
+      <div class="txtArea"><textarea id="suggestNote" placeholder="请简单描述投诉内容"></textarea></div>
+    </div>
+    <div class="bgBox" style="background:#fff; margin-bottom:10px; padding:15px;">
+      <div class="blankTitleBox"><span style="font-weight:bold;">证据链接(选填)</span></div>
+      <input id="suggestLink" type="text" placeholder="请输入证据链接" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px; margin-top:5px;">
+    </div>
+    <div class="bgBox" style="background:#fff; margin-bottom:10px; padding:15px;">
+      <div class="blankTitleBox"><span style="font-weight:bold;">证据截图</span></div>
+      <div class="uploadPicListBox" id="suggestImgList"></div>
+      <div class="uploadPicBox" id="addImgBtn" style="cursor:pointer;">+</div>
+    </div>
+    <div class="submitBtn" id="suggestSubmit">提交</div>
+  </div>
+
+  <!-- 我的订单页 -->
+  <div id="page-order" class="page">
+    <div id="orderListContainer"></div>
+    <div class="submitBtn hidden" id="orderLoadMore" style="background:#eee; color:#999;">加载更多</div>
+    <div class="empty-state hidden" id="orderEmpty">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23f0f0f0' width='100' height='100' rx='10'/%3E%3Ctext fill='%23b7c3d4' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle'%3E暂无订单%3C/text%3E%3C/svg%3E">
+      <div>暂无订单</div>
+    </div>
+  </div>
+
+  <!-- 企业认证列表页 -->
+  <div id="page-orderList" class="page">
+    <div id="orderListCompanyContainer"></div>
+    <div class="submitBtn hidden" id="companyLoadMore">加载更多</div>
+    <div class="empty-state hidden" id="companyEmpty">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23f0f0f0' width='100' height='100' rx='10'/%3E%3Ctext fill='%23b7c3d4' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle'%3E暂无企业%3C/text%3E%3C/svg%3E">
+      <div>暂无对应企业</div>
+    </div>
+  </div>
+
+  <!-- 企业服务管理页 (下单确认) -->
+  <div id="page-manageService" class="page">
+    <div class="topBg"></div>
+    <div style="position:relative; z-index:5; padding:15px;">
+      <div class="manageTitle">企业管理服务</div>
+      <div class="blankBox" style="background:#fff; border-radius:10px; padding:20px; margin-top:10px;">
+        <div id="msCompanyName" style="color:#EE1414; font-weight:bold; font-size:18px;"></div>
+        <div style="margin-top:10px;">统一信用代码：<span id="msCreditCode"></span></div>
+        <div>经营者：<span id="msOperName"></span></div>
+        <div style="margin:10px 0; display:flex; justify-content:space-between;">
+          <span>🔗</span><span>🔗</span>
+        </div>
+      </div>
+      <div class="blankBox" style="background:#fff; border-radius:10px; padding:20px; margin-top:10px; text-align:center;">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'%3E%3Crect fill='%23f0f0f0' width='200' height='100' rx='5'/%3E%3Ctext fill='%23999' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle'%3E详情图示%3C/text%3E%3C/svg%3E" style="width:100%;">
+      </div>
+      <div class="blankBox" style="background:#fff; border-radius:10px; padding:20px; margin-top:10px;">
+        <div style="text-align:center; color:var(--color-main); font-weight:bold; font-size:18px; margin-bottom:10px;">
+          <span id="msServiceTitle"></span>
+          <div style="height:2px; background:var(--color-main); margin-top:5px;"></div>
+        </div>
+        <div>服务项目：<span id="msServiceName"></span></div>
+        <div>服务费用：<span style="color:#EE1414;" id="msServicePrice"></span></div>
+        <div>服务说明：<span id="msServiceRemark"></span></div>
+      </div>
+    </div>
+    <div style="height:70px;"></div>
+    <div class="carFootBox">
+      <div class="allBox" id="msCallService">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='8' fill='%231E3C85'/%3E%3Ctext fill='white' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='10'%3E📞%3C/text%3E%3C/svg%3E" class="serviceImg">
+        <span>联系客服</span>
+      </div>
+      <div class="confirmBtn" id="msSubmit">提交资料</div>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="footBox">
+    <div class="footItem on" data-page="index">
+      <div class="footPicBox"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect fill='%231E3C85' width='20' height='20' rx='3'/%3E%3Ctext fill='white' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='12'%3E🏠%3C/text%3E%3C/svg%3E"></div>
+      <div class="title">首页</div>
+    </div>
+    <div class="footItem" data-page="order">
+      <div class="footPicBox"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect fill='%23999' width='20' height='20' rx='3'/%3E%3Ctext fill='white' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='12'%3E📋%3C/text%3E%3C/svg%3E"></div>
+      <div class="title">我的订单</div>
+    </div>
+    <div class="footItem" id="callServiceBtn">
+      <div class="footPicBox"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect fill='%23999' width='20' height='20' rx='3'/%3E%3Ctext fill='white' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='12'%3E📞%3C/text%3E%3C/svg%3E"></div>
+      <div class="title">联系客服</div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 ==================== -->
+  <!-- 登录弹窗 -->
+  <div class="popup-mask hidden" id="popupAuth">
+    <div class="popup-box">
+      <div class="popup-head">
+        <span class="title">手机登录</span>
+        <span class="popup-close" id="closeAuth">✕</span>
+      </div>
+      <div class="inputBox"><input type="tel" id="phoneInput" placeholder="请输入手机号" maxlength="11"></div>
+      <div class="inputBox"><input type="text" id="recodeInput" placeholder="请输入认证码"></div>
+      <div class="checkbox-group" id="agreeCheck">
+        <div class="selectBtn cancel" id="agreeBtn"></div>
+        <span>我已阅读并同意 <span class="tipsCont" id="showServiceRule">《服务协议》</span> 和 <span class="tipsCont" id="showUserRule">《注册协议》</span></span>
+      </div>
+      <div class="submitBtn" id="loginSubmit" style="margin-top:15px;">确认</div>
+    </div>
+  </div>
+
+  <!-- 登录预确认弹窗 -->
+  <div class="popup-mask hidden" id="popupLoginPre">
+    <div class="popup-box">
+      <div class="popup-head">
+        <span style="width:20px;"></span>
+        <span class="title">请确认登录</span>
+        <span class="popup-close" id="closeLoginPre">✕</span>
+      </div>
+      <div style="padding:20px; text-align:center;">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'%3E%3Crect fill='%23f5f5f5' width='200' height='100' rx='10'/%3E%3Ctext fill='%23999' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle'%3E登录预确认%3C/text%3E%3C/svg%3E" style="width:100%;">
+      </div>
+      <div class="submitBtn" id="goToAuthFromPre" style="width:70%;">点击登录</div>
+    </div>
+  </div>
+
+  <!-- 服务协议弹窗 -->
+  <div class="popup-mask hidden" id="popupRule">
+    <div class="popup-box" style="max-height:80vh; overflow-y:auto;">
+      <div class="popup-head">
+        <span style="width:20px;"></span>
+        <span class="title">服务协议</span>
+        <span class="popup-close" id="closeRule">✕</span>
+      </div>
+      <div id="ruleContent" style="padding:10px; background:#f9f9f9; border-radius:5px; max-height:40vh; overflow-y:auto;"></div>
+      <div style="display:flex; justify-content:space-around; margin-top:15px;">
+        <button id="disagreeRule" style="padding:8px 20px; border:1px solid #1E3C85; color:#1E3C85; background:#fff; border-radius:5px;">不同意</button>
+        <button id="agreeRule" style="padding:8px 20px; background:#1E3C85; color:#fff; border:none; border-radius:5px;">同意</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 资料补充弹窗 (订单页) -->
+  <div class="popup-mask hidden" id="popupOrderEdit">
+    <div class="popup-box">
+      <div class="popup-head">
+        <span class="title">资料提交</span>
+        <span class="popup-close" id="closeOrderEdit">✕</span>
+      </div>
+      <div class="inputBox"><input type="text" id="editCard" placeholder="请输入正确法人证件号码"></div>
+      <div class="inputBox"><input type="text" id="editMoney" placeholder="请输入年度营业额" inputmode="decimal"></div>
+      <div class="submitBtn" id="orderEditSubmit">提交更新</div>
+    </div>
+  </div>
+
+  <!-- 选择服务项目弹窗 (企业认证列表页) -->
+  <div class="popup-mask hidden" id="popupServiceSelect">
+    <div class="popup-box">
+      <div class="popup-head">
+        <span class="title">选择服务项目</span>
+        <span class="popup-close" id="closeServiceSelect">✕</span>
+      </div>
+      <div class="selectBox" id="serviceSelectList"></div>
+      <div class="submitBtn" id="confirmServiceSelect">确认</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==================== 全局状态管理 ====================
+const store = {
+  state: {
+    history: JSON.parse(localStorage.getItem('searchHistory') || '[]'),
+    token: localStorage.getItem('token') || '',
+    user: {},
+  },
+  commit(mutation, payload) {
+    if (mutation === 'updataHistory') {
+      this.state.history = payload;
+      localStorage.setItem('searchHistory', JSON.stringify(payload));
+    }
+  }
+};
+
+// ==================== 工具函数 ====================
+const baseUrl = 'https://www.pwdjzs.top/api'; // 修改为你的真实后端接口地址
+const httpUrl = 'https://www.pwdjzs.top';
+
+// 通用请求函数（替换mock，真实fetch请求）
+async function myRequest({ url, data = {}, method = 'POST' }) {
+  const token = store.state.token;
+  const formData = new URLSearchParams();
+  for (let key in data) {
+    formData.append(key, data[key]);
+  }
+
+  try {
+    const response = await fetch(baseUrl + url, {
+      method: method,
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Authorization': token
+      },
+      body: formData
+    });
+    const res = await response.json();
+
+    if (res.code === 1 || res.code === 0 || res.code === -1) {
+      return { data: res };
+    } else {
+      showMess(res.info || '请求失败');
+      if (res.code === 3) {
+        history.back();
+      } else if (res.code === -100) {
+        localStorage.removeItem('token');
+        store.state.token = '';
+        setTimeout(() => switchPage('index'), 1200);
+      }
+      return { data: res };
+    }
+  } catch (err) {
+    showMess('网络请求失败，请检查网络');
+    throw err;
+  }
+}
+
+function showMess(msg, duration = 2000) {
+  const toast = document.createElement('div');
+  toast.textContent = msg;
+  toast.style.cssText = 'position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.7); color:#fff; padding:10px 20px; border-radius:20px; z-index:9999; font-size:14px;';
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), duration);
+}
+
+function showModal(content, callback) {
+  if (confirm(content)) {
+    callback && callback();
+  }
+}
+
+function jumpPage(router, params) {
+  if (router === 'index' || router === 'order') {
+    switchPage(router);
+  } else {
+    switchPage(router, params);
+  }
+}
+
+function call(tel) {
+  window.location.href = 'tel:' + tel;
+}
+
+// ==================== 微信支付核心函数 ====================
+function wxPay(payParams) {
+  // 如果后端返回的是JSON字符串，需要解析
+  if (typeof payParams === 'string') {
+    try {
+      payParams = JSON.parse(payParams);
+    } catch (e) {
+      showMess('支付参数错误');
+      return;
+    }
+  }
+
+  var ua = window.navigator.userAgent.toLowerCase();
+  var isWechat = ua.match(/micromessenger/i) == 'micromessenger';
+
+  if (isWechat) {
+    // 微信内浏览器，使用 WeixinJSBridge 调用支付
+    if (typeof WeixinJSBridge === 'undefined') {
+      // 如果 WeixinJSBridge 还未加载，监听事件
+      document.addEventListener('WeixinJSBridgeReady', function() {
+        onBridgeReady(payParams);
+      }, false);
+    } else {
+      onBridgeReady(payParams);
+    }
+  } else {
+    // 外部浏览器，H5支付（跳转 mweb_url）
+    if (payParams.mweb_url) {
+      window.location.href = payParams.mweb_url;
+      // 也可以通过 window.open 打开
+      // window.open(payParams.mweb_url);
+    } else {
+      showMess('暂不支持该支付方式，请在微信内打开');
+    }
+  }
+}
+
+function onBridgeReady(params) {
+  WeixinJSBridge.invoke('getBrandWCPayRequest', {
+    "appId": params.appId,
+    "timeStamp": params.timeStamp,
+    "nonceStr": params.nonceStr,
+    "package": params.package,
+    "signType": params.signType || 'MD5',
+    "paySign": params.paySign
+  }, function(res) {
+    if (res.err_msg == "get_brand_wcpay_request:ok") {
+      showMess('支付成功');
+      setTimeout(function() {
+        switchPage('order');
+      }, 1200);
+    } else if (res.err_msg == "get_brand_wcpay_request:cancel") {
+      showMess('支付已取消');
+    } else {
+      showMess('支付失败');
+    }
+  });
+}
+
+// 图片预览模拟
+function clickImg(url) {
+  window.open(url, '_blank');
+}
+
+// 选择图片并上传（真实上传需对接 /common/upload 接口）
+function chooseImg(callback) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      // 真实上传时使用 FormData 调用 /common/upload
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('file_dir', 'headimg');
+      try {
+        const response = await fetch(baseUrl + '/common/upload', {
+          method: 'POST',
+          headers: {
+            'Authorization': store.state.token
+          },
+          body: formData
+        });
+        const res = await response.json();
+        if (res.code === 1) {
+          callback(res.data.img_path); // 返回图片地址
+        } else {
+          showMess(res.info || '上传失败');
+        }
+      } catch (err) {
+        showMess('上传失败');
+      }
+    }
+  };
+  input.click();
+}
+
+// ==================== 页面路由 ====================
+let currentPage = 'index';
+let pageParams = {};
+
+function switchPage(page, params) {
+  // 需要登录的判断
+  if (!store.state.token && page !== 'index' && page !== 'infoList' && page !== 'agreement') {
+    if (page === 'order' || page === 'suggest' || page === 'orderList') {
+      document.getElementById('popupLoginPre').classList.remove('hidden');
+      return;
+    }
+  }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+  currentPage = page;
+  pageParams = params || {};
+
+  // 更新底部导航激活状态
+  document.querySelectorAll('.footItem').forEach(item => {
+    item.classList.toggle('on', item.dataset.page === page);
+  });
+
+  // 页面初始化
+  if (page === 'infoDetail') loadInfoDetail(params);
+  if (page === 'agreement') loadAgreement(params);
+  if (page === 'order') loadOrders();
+  if (page === 'orderList') loadOrderList(params);
+  if (page === 'manageService') loadManageService(params);
+  if (page === 'suggest') loadSuggestTypes();
+  if (page === 'index') loadIndexData();
+}
+
+// ==================== 首页逻辑 ====================
+function loadIndexData() {
+  initSwiper();
+  loadIndexNews();
+  renderHistory();
+}
+
+let swiperTimer;
+function initSwiper() {
+  const slides = document.querySelectorAll('.swiper-slide');
+  const dotsContainer = document.getElementById('swiperDots');
+  dotsContainer.innerHTML = '';
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => setSwiper(i);
+    dotsContainer.appendChild(dot);
+  });
+  let current = 0;
+  function setSwiper(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
+    current = index;
+  }
+  function next() {
+    current = (current + 1) % slides.length;
+    setSwiper(current);
+  }
+  clearInterval(swiperTimer);
+  swiperTimer = setInterval(next, 3000);
+  setSwiper(0);
+}
+
+async function loadIndexNews() {
+  const res = await myRequest({ url: '/index/news_list', data: { page: 1 } });
+  if (res.data.code === 1) {
+    const list = res.data.data.data.slice(0, 3);
+    const container = document.getElementById('indexInfoList');
+    container.innerHTML = list.map(item => `
+      <div class="infoItem" onclick="jumpPage('infoDetail',{id:${item.id}})">
+        <div class="infoLabel">最新</div>
+        <div class="infoTitle">${item.title}</div>
+        <div class="infoTime">${item.create_time}</div>
+      </div>
+    `).join('');
+  }
+}
+
+// 搜索组件
+document.getElementById('searchInput').addEventListener('focus', () => {
+  document.getElementById('historyBox').classList.add('show');
+});
+document.getElementById('searchInput').addEventListener('blur', () => {
+  setTimeout(() => document.getElementById('historyBox').classList.remove('show'), 200);
+});
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const keys = document.getElementById('searchInput').value.trim();
+  if (!keys) return showMess('请输入公司名称');
+  addHistory(keys);
+  jumpPage('orderList', { keys });
+  document.getElementById('historyBox').classList.remove('show');
+});
+function addHistory(key) {
+  let arr = store.state.history.slice();
+  if (!arr.includes(key)) {
+    if (arr.length >= 10) arr.shift();
+    arr.push(key);
+    store.commit('updataHistory', arr);
+  }
+  renderHistory();
+}
+function renderHistory() {
+  const box = document.getElementById('historyBox');
+  const arr = store.state.history;
+  if (arr.length === 0) {
+    box.innerHTML = '';
+    return;
+  }
+  box.innerHTML = `<div class="historyTitle">历史记录</div>` + arr.map(item => `<div class="historyItem" onclick="document.getElementById('searchInput').value='${item}'; document.getElementById('searchBtn').click();">${item}</div>`).join('');
+}
+
+// 首页其他按钮
+document.getElementById('goInfoList').onclick = () => jumpPage('infoList');
+document.getElementById('jumpSuggest').onclick = () => {
+  if (!store.state.token) return document.getElementById('popupLoginPre').classList.remove('hidden');
+  jumpPage('suggest');
+};
+document.getElementById('callServiceBtn').onclick = async () => {
+  const res = await myRequest({ url: '/login/kefu' });
+  if (res.data.code === 1) call(res.data.data.customer_tel);
+};
+
+// ==================== 登录相关 ====================
+document.getElementById('closeAuth').onclick = () => document.getElementById('popupAuth').classList.add('hidden');
+document.getElementById('closeLoginPre').onclick = () => document.getElementById('popupLoginPre').classList.add('hidden');
+document.getElementById('goToAuthFromPre').onclick = () => {
+  document.getElementById('popupLoginPre').classList.add('hidden');
+  document.getElementById('popupAuth').classList.remove('hidden');
+};
+let agreeChecked = false;
+document.getElementById('agreeBtn').onclick = function() {
+  agreeChecked = !agreeChecked;
+  this.classList.toggle('select', agreeChecked);
+  this.classList.toggle('cancel', !agreeChecked);
+};
+document.getElementById('showServiceRule').onclick = (e) => {
+  e.stopPropagation();
+  document.getElementById('popupAuth').classList.add('hidden');
+  loadRuleContent('privacy_policy');
+  document.getElementById('popupRule').classList.remove('hidden');
+};
+document.getElementById('showUserRule').onclick = (e) => {
+  e.stopPropagation();
+  document.getElementById('popupAuth').classList.add('hidden');
+  loadRuleContent('user_policy');
+  document.getElementById('popupRule').classList.remove('hidden');
+};
+document.getElementById('loginSubmit').onclick = async () => {
+  if (!agreeChecked) return showMess('请先阅读并同意相关协议');
+  const phone = document.getElementById('phoneInput').value;
+  const recode = document.getElementById('recodeInput').value;
+  if (!/^1\d{10}$/.test(phone)) return showMess('请填写正确手机号');
+  if (!recode) return showMess('请填写认证码');
+  const res = await myRequest({ url: '/login/login', data: { phone, rzcode: recode } });
+  if (res.data.code === 1) {
+    store.state.token = res.data.data;
+    localStorage.setItem('token', res.data.data);
+    showMess('登录成功');
+    document.getElementById('popupAuth').classList.add('hidden');
+    if (currentPage === 'order' || currentPage === 'suggest' || currentPage === 'orderList') {
+      switchPage(currentPage, pageParams);
+    }
+  } else {
+    showMess(res.data.info);
+  }
+};
+
+// 协议弹窗
+async function loadRuleContent(type) {
+  const res = await myRequest({ url: '/common/get_rule', data: { type } });
+  if (res.data.code === 1) {
+    document.getElementById('ruleContent').innerHTML = res.data.data;
+  }
+}
+document.getElementById('closeRule').onclick = () => document.getElementById('popupRule').classList.add('hidden');
+document.getElementById('disagreeRule').onclick = () => {
+  document.getElementById('popupRule').classList.add('hidden');
+  document.getElementById('popupAuth').classList.remove('hidden');
+};
+document.getElementById('agreeRule').onclick = () => {
+  agreeChecked = true;
+  document.getElementById('agreeBtn').classList.add('select');
+  document.getElementById('agreeBtn').classList.remove('cancel');
+  document.getElementById('popupRule').classList.add('hidden');
+  document.getElementById('popupAuth').classList.remove('hidden');
+};
+
+// ==================== 公告列表 ====================
+async function loadInfoList() {
+  const res = await myRequest({ url: '/index/news_list', data: { page: 1 } });
+  if (res.data.code === 1) {
+    const list = res.data.data.data;
+    const container = document.getElementById('infoListContainer');
+    container.innerHTML = list.map(item => `
+      <div class="infoItem" onclick="jumpPage('infoDetail',{id:${item.id}})">
+        <div class="infoTitle">${item.title}</div>
+        <div class="infoTime">${item.create_time}</div>
+      </div>
+    `).join('');
+  }
+}
+const observer = new MutationObserver(() => {
+  if (currentPage === 'infoList') loadInfoList();
+});
+observer.observe(document.getElementById('page-infoList'), { attributes: true, attributeFilter: ['class'] });
+
+// ==================== 公告详情 ====================
+async function loadInfoDetail(params) {
+  const res = await myRequest({ url: '/index/get_newsinfo', data: { id: params.id } });
+  if (res.data.code === 1) {
+    document.getElementById('detailTitle').textContent = res.data.data.title;
+    document.getElementById('detailTime').textContent = '发布时间：' + res.data.data.create_time;
+    document.getElementById('detailContent').innerHTML = res.data.data.content;
+  }
+}
+
+// ==================== 协议页 ====================
+async function loadAgreement(params) {
+  const type = params.type || 'user_policy';
+  document.title = type === 'privacy_policy' ? '服务协议' : '注册协议';
+  const res = await myRequest({ url: '/common/get_rule', data: { type } });
+  if (res.data.code === 1) {
+    document.getElementById('agreementContent').innerHTML = res.data.data;
+  }
+}
+
+// ==================== 投诉建议 ====================
+async function loadSuggestTypes() {
+  const res = await myRequest({ url: '/index/suggestion_type' });
+  if (res.data.code === 1) {
+    const select = document.getElementById('suggestType');
+    select.innerHTML = '<option value="">请选择</option>' + res.data.data.map(item => `<option value="${item.id}">${item.name}</option>`).join('');
+  }
+}
+document.getElementById('suggestSubmit').onclick = async () => {
+  const type_id = document.getElementById('suggestType').value;
+  const content = document.getElementById('suggestNote').value;
+  const link = document.getElementById('suggestLink').value;
+  if (!type_id) return showMess('请选择投诉类型');
+  if (!content) return showMess('请填写投诉描述');
+  showModal('是否确认提交', async () => {
+    const res = await myRequest({ url: '/my/suggest', data: { type_id, content, link } });
+    showMess(res.data.info);
+    if (res.data.code === 1) setTimeout(() => switchPage('index'), 1200);
+  });
+};
+document.getElementById('addImgBtn').onclick = () => {
+  chooseImg((url) => {
+    const imgList = document.getElementById('suggestImgList');
+    const box = document.createElement('div');
+    box.className = 'uploadPicBox';
+    box.innerHTML = `<img class="uploadPic" src="${url}"><div class="delBox" onclick="this.parentElement.remove()">✕</div>`;
+    imgList.appendChild(box);
+  });
+};
+
+// ==================== 我的订单 ====================
+async function loadOrders() {
+  const res = await myRequest({ url: '/order/order_list', data: { page: 1 } });
+  if (res.data.code === 1) {
+    const list = res.data.data.data;
+    const container = document.getElementById('orderListContainer');
+    const empty = document.getElementById('orderEmpty');
+    if (list.length === 0) {
+      container.innerHTML = '';
+      empty.classList.remove('hidden');
+    } else {
+      empty.classList.add('hidden');
+      container.innerHTML = list.map(item => `
+        <div class="contBox" style="margin-bottom:10px;">
+          <div class="tableItem head"><div class="title">订单编号</div><div class="cont">${item.order_no}</div></div>
+          <div class="tableItem"><div class="title">订单日期</div><div class="cont">${item.create_at}</div></div>
+          <div class="tableItem un"><div class="title">认证公司</div><div class="cont">${item.Name}</div></div>
+          <div class="tableItem"><div class="title">社会信用代码</div><div class="cont">${item.CreditCode}</div></div>
+          <div class="tableItem un"><div class="title">法人代表姓名</div><div class="cont">${item.OperName}</div></div>
+          <div class="tableItem"><div class="title">法人手机号码</div><div class="cont">${item.phone}</div></div>
+          <div class="tableItem"><div class="title">法人证件号码</div><div class="cont">
+            <span>${item.id_number||''}</span>
+            <span class="borderBtn" onclick="showOrderEdit('${item.order_no}','${item.id_number||''}','${item.year_price}')">补充</span>
+          </div></div>
+          <div class="tableItem"><div class="title">年度营业额</div><div class="cont">
+            <span>${item.year_price}</span>
+            <span class="borderBtn" onclick="showOrderEditMoney('${item.order_no}','${item.id_number||''}')">修改</span>
+          </div></div>
+          <div class="tableItem un"><div class="title">服务项目</div><div class="cont">${item.title}</div></div>
+          <div class="tableItem"><div class="title">服务费用</div><div class="cont red">${item.price_total}</div></div>
+          <div class="tableItem un"><div class="title">服务说明</div><div class="cont">${item.remark}</div></div>
+          <div class="tableItem"><div class="title">订单状态</div><div class="cont">
+            <span>${item.status==2?'未支付':(item.status==10?'已退款':'已支付')}</span>
+            ${item.status==2 ? `<span class="borderBtn" onclick="payOrder('${item.order_no}')">去支付</span>` : ''}
+          </div></div>
+        </div>
+      `).join('');
+    }
+  }
+}
+
+let currentEditOrderNo = '';
+function showOrderEdit(orderNo, idNumber, yearPrice) {
+  currentEditOrderNo = orderNo;
+  document.getElementById('editCard').value = idNumber || '';
+  document.getElementById('editMoney').value = yearPrice || '';
+  document.getElementById('popupOrderEdit').classList.remove('hidden');
+}
+function showOrderEditMoney(orderNo) {
+  currentEditOrderNo = orderNo;
+  document.getElementById('editCard').value = '';
+  document.getElementById('editMoney').value = '';
+  document.getElementById('popupOrderEdit').classList.remove('hidden');
+}
+document.getElementById('closeOrderEdit').onclick = () => document.getElementById('popupOrderEdit').classList.add('hidden');
+document.getElementById('orderEditSubmit').onclick = async () => {
+  const card = document.getElementById('editCard').value;
+  const money = document.getElementById('editMoney').value;
+  if (!card && !money) return showMess('请填写信息');
+  showModal('是否确认提交更新', async () => {
+    const res = await myRequest({ url: '/order/update_order', data: { order_no: currentEditOrderNo, id_number: card, year_price: money } });
+    showMess(res.data.info);
+    if (res.data.code === 1) {
+      document.getElementById('popupOrderEdit').classList.add('hidden');
+      loadOrders();
+    }
+  });
+};
+async function payOrder(orderNo) {
+  showModal('是否确认支付', async () => {
+    const res = await myRequest({ url: '/pay/union_pay', data: { order_no: orderNo } });
+    if (res.data.code === 1) {
+      wxPay(res.data.data); // 调用微信支付
+    } else {
+      showMess(res.data.info);
+    }
+  });
+}
+
+// ==================== 企业认证列表 ====================
+async function loadOrderList(params) {
+  const keys = params.keys;
+  document.getElementById('searchInput').value = keys || '';
+  const res = await myRequest({ url: '/index/qcc_api', data: { name: keys } });
+  const container = document.getElementById('orderListCompanyContainer');
+  const empty = document.getElementById('companyEmpty');
+  if (res.data.code === 1) {
+    const list = res.data.data.Result.List || [];
+    if (list.length === 0) {
+      container.innerHTML = '';
+      empty.classList.remove('hidden');
+    } else {
+      empty.classList.add('hidden');
+      container.innerHTML = list.map(item => `
+        <div class="orderItem" style="background:#fff; padding:15px; border-radius:10px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #eee;">
+            <span style="font-weight:bold; font-size:16px;">${item.Name}</span>
+            <span class="borderBtn" style="background:#3A5698; color:#fff; padding:5px 10px; border-radius:5px;" onclick="openServiceSelect('${item.Name}','${item.CreditNo}','${item.LegalPerson}')">立即认证</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:15px 0;">
+            <div><div style="color:#aaa;">法人代表</div><div>${item.LegalPerson||'~'}</div></div>
+            <div><div style="color:#aaa;">注册资本</div><div>${item.RegCapital||'****'}</div></div>
+            <div><div style="color:#aaa;">注册日期</div><div>${item.RegDate||'~'}</div></div>
+          </div>
+          <div>统一信用代码：${item.CreditNo}</div>
+        </div>
+      `).join('');
+    }
+  }
+}
+
+let currentCompany = {};
+let selectedServiceIndex = -1;
+let serviceList = [];
+
+async function openServiceSelect(name, creditCode, operName) {
+  currentCompany = { Name: name, CreditCode: creditCode, OperName: operName };
+  const res = await myRequest({ url: '/index/goods_list' });
+  if (res.data.code === 1) {
+    serviceList = res.data.data;
+    const listEl = document.getElementById('serviceSelectList');
+    listEl.innerHTML = serviceList.map((item, index) => `
+      <div class="selectItem" onclick="selectService(${index})">
+        <div class="check ${index === selectedServiceIndex ? 'on' : ''}" id="check-${index}">${index === selectedServiceIndex ? '✓' : ''}</div>
+        <div>${item.title}</div>
+      </div>
+    `).join('');
+    selectedServiceIndex = -1;
+    document.getElementById('popupServiceSelect').classList.remove('hidden');
+  }
+}
+function selectService(index) {
+  selectedServiceIndex = index;
+  document.querySelectorAll('#serviceSelectList .check').forEach((el, i) => {
+    el.classList.toggle('on', i === index);
+    el.textContent = i === index ? '✓' : '';
+  });
+}
+document.getElementById('closeServiceSelect').onclick = () => document.getElementById('popupServiceSelect').classList.add('hidden');
+document.getElementById('confirmServiceSelect').onclick = () => {
+  if (selectedServiceIndex === -1) return showMess('请选择服务项目');
+  const service = serviceList[selectedServiceIndex];
+  const params = { ...currentCompany, ...service };
+  document.getElementById('popupServiceSelect').classList.add('hidden');
+  jumpPage('manageService', params);
+};
+
+// ==================== 企业服务管理（下单确认） ====================
+function loadManageService(params) {
+  document.getElementById('msCompanyName').textContent = params.Name;
+  document.getElementById('msCreditCode').textContent = params.CreditCode;
+  document.getElementById('msOperName').textContent = params.OperName;
+  document.getElementById('msServiceTitle').textContent = params.title;
+  document.getElementById('msServiceName').textContent = params.title;
+  document.getElementById('msServicePrice').textContent = '￥' + params.price;
+  document.getElementById('msServiceRemark').textContent = params.remark;
+  document.getElementById('msCallService').onclick = async () => {
+    const res = await myRequest({ url: '/login/kefu' });
+    if (res.data.code === 1) call(res.data.data.customer_tel);
+  };
+  document.getElementById('msSubmit').onclick = async () => {
+    const res = await myRequest({ url: '/order/confirm', data: {
+      goods_id: params.id,
+      CreditCode: params.CreditCode,
+      Name: params.Name,
+      OperName: params.OperName
+    }});
+    if (res.data.code === 1) {
+      const payRes = await myRequest({ url: '/pay/union_pay', data: { order_no: res.data.data } });
+      if (payRes.data.code === 1) {
+        wxPay(payRes.data.data); // 调用微信支付
+      } else {
+        showMess(payRes.data.info);
+      }
+    } else {
+      showMess(res.data.info);
+    }
+  };
+}
+
+// ==================== 底部导航切换 ====================
+document.querySelectorAll('.footItem[data-page]').forEach(item => {
+  item.addEventListener('click', () => {
+    const page = item.dataset.page;
+    jumpPage(page);
+  });
+});
+
+// ==================== 初始化 ====================
+switchPage('index');
+</script>
+</body>
+</html>
